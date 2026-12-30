@@ -26,6 +26,7 @@ assert.ok(tunerRes.every(name => /\.png$/.test(name)), 'only images are packaged
 assert.ok(!names.some(name => /Tizen\.TV\.Broadcast\.TVService/i.test(name)), "Samsung's TV client is never packaged");
 assert.deepEqual(names.filter(name => !name.startsWith('native/dock/res/') && !name.startsWith('native/tuner/res/')).sort(), [
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'notices/LICENSE-phosphor.txt',
+    'inventory/index.html', 'inventory/catalog.js', 'inventory/view.js',
     'config.xml', 'icon.png', 'index.html', 'native/TvState.dll', 'native/TvState.runtimeconfig.json', 'service/tv-state.js', 'service/volume-keys.js', 'service/key-routing.js', 'service/input-sources.js',
     'native/dock/tvlauncher-dotnet.dll', 'native/dock/tvlauncher-dotnet.runtimeconfig.json', 'service/dock.js', 'service/dock-catalog.js',
     'native/tuner/vetro-tuner.dll', 'native/tuner/vetro-tuner.runtimeconfig.json', 'service/tuner.js', 'service/plugin-tuner.js', 'service/tuner-page.js', 'service/vetro-ui.js', 'service/osd-page.js',

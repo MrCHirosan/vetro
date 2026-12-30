@@ -800,7 +800,7 @@ function renderDetails(d, waiting) {
     '<div class="panel ' + (bad ? 'bad' : warn ? 'warn' : '') + '"><div class="ph"><h2>Diagnostics</h2><div class="sum ' + (state === 'ok' ? '' : state) + '" id="sum">' + esc(sum) + '</div></div>' +
     '<div class="grid">' + cells + '</div>' +
     '<div class="share"><div class="t">For support, read out or photograph this line.</div><code>' + (waiting ? 'Collecting the details&hellip;' : line.join(' &middot; ')) + '</code></div>' +
-    '<div class="keys">' + (waiting ? '' : '<span>' + keyIcon('pad-ok', 'OK') + 'Check again</span>') + '<span>' + keyIcon('back', 'Back') + 'Close</span></div></div>';
+    '<div class="keys">' + (waiting ? '' : '<span>' + keyIcon('pad-ok', 'OK') + 'Check again</span><span>→ &nbsp; TV inventory</span>') + '<span>' + keyIcon('back', 'Back') + 'Close</span></div></div>';
 }
 function fit() {
   var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080), s = document.getElementById('stage');
@@ -963,6 +963,7 @@ document.addEventListener('keydown', function (e) {
   // The main view (tiles) takes the keys once the checks are done; the details view and the waiting screen keep the old ones.
   if (!running && lastScreen && view === 'main') mainKey(k);
   else if (k === 10009 || k === 27) { if (!running && lastScreen && view === 'details') { view = 'main'; render(lastScreen, false); } else leave(); }
+  else if (k === 39 && !running && !pairing) window.location.replace('inventory/index.html#details');
   else if (k === 13) run();
 });
 window.addEventListener('resize', fit);
